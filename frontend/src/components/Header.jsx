@@ -1,17 +1,40 @@
+import { useRef, useState } from 'react'
 import logo from '../assets/logo.svg'
 import './Header.css'
 
 export default function Header({ page, user, onLogout }) {
+  const [menuOpen, setMenuOpen] = useState(false)
+  const menuButton = useRef(null)
+
+  function closeMenuOnEscape(event) {
+    if (event.key === 'Escape' && menuOpen) {
+      setMenuOpen(false)
+      menuButton.current?.focus()
+    }
+  }
+
   return (
-    <header className="site-header">
+    <header className="site-header" onKeyDown={closeMenuOnEscape}>
       <a href="/" className="site-brand">
         <span>Vlog</span>
         <img className="site-logo" src={logo} alt="IT" />
       </a>
 
-      <nav aria-label="Main navigation">
+      <button
+        ref={menuButton}
+        className="site-menu-toggle"
+        type="button"
+        aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+        aria-expanded={menuOpen}
+        aria-controls="main-navigation"
+        onClick={() => setMenuOpen(!menuOpen)}
+      >
+        <span aria-hidden="true" />
+      </button>
+
+      <nav className="site-navigation" id="main-navigation" aria-label="Main navigation" data-open={menuOpen}>
         <ul className="site-nav">
-          <li><a href="/vlogs">Search</a></li>
+          <li className="site-search-desktop"><a href="/vlogs">Search</a></li>
           {user ? (
             <>
               <li><button className="site-nav-highlight" type="button" disabled>Profile</button></li>
@@ -31,6 +54,7 @@ export default function Header({ page, user, onLogout }) {
               <li><a href="/register" aria-current={page === '/register' ? 'page' : undefined}>Register</a></li>
             </>
           )}
+          <li className="site-search-mobile"><a href="/vlogs">Search</a></li>
         </ul>
       </nav>
     </header>

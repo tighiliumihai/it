@@ -114,7 +114,7 @@
   color: #ffe08a;
 }
 
-@media (min-width: 900px) {
+@media (min-width: 1181px) {
   .signup-page {
     min-height: 51vw;
     padding-block: 2.4vw 7.4vw;
@@ -146,5 +146,46 @@
 
   .account-card button {
     margin-top: 4vw;
+  }
+}
+
+@media (max-width: 1180px) {
+  .signup-page {
+    min-height: 76vw;
+    padding-block: 28px 40px;
+    background:
+      url('../../assets/chenar-medium.png') center 1.2vw / 96.4% auto no-repeat,
+      url('../../assets/home-medium1.png') center 13vw / 100% auto no-repeat white;
+  }
+}
+
+@media (max-width: 640px) {
+  #root:has(> .signup-page) {
+    display: flex;
+    flex-direction: column;
+    min-height: 100svh;
+  }
+
+  .signup-page {
+    min-height: 159vw;
+    padding: 26px 18px 34px;
+    background:
+      url('../../assets/home-mobile1.png') center 4vw / 100% auto no-repeat,
+      url('../../assets/chenar-mobile.png') center / 94% 95% no-repeat white;
+  }
+
+  .signup-card {
+    padding: 24px var(--card-side-padding);
+  }
+
+  .signup-card h1 {
+    line-height: 1.15;
+  }
+
+  .signup-page + .site-footer {
+    align-items: center;
+    min-height: 60px;
+    margin-top: auto;
+    background-color: #f6f7ff;
   }
 }

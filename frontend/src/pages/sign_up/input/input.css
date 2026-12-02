@@ -47,7 +47,7 @@
   border-radius: 2px;
 }
 
-@media (min-width: 900px) {
+@media (min-width: 1181px) {
   .signup-field {
     box-sizing: border-box;
     grid-template-columns: 1.6vw minmax(0, 1fr);
