@@ -1,54 +1,150 @@
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
-.signup-container{
-    height: 500px;
-    width: 400px;
-    background-color: blue;
-    border-radius: 50px;
-}
-.title-wrapper{
-    color: white;
-    text-align: center;
-    font-family: Montserrat;
-    font-weight: 700;
-    font-style: Bold;
-    font-size: 24px;
-    leading-trim: NONE;
-    line-height: 100%;
-    letter-spacing: 0%;
-    text-align: center;
-    vertical-align: middle;
-    margin-top: 50px;
-}
-.inputs-wrapper{
-    display: flex;
-    flex-direction: column;
-    justify-content: space-around;
-    border: 2px solid red;
-    height: 50%;
+.signup-page {
+  display: grid;
+  place-items: start center;
+  box-sizing: border-box;
+  min-height: min(52vw, 1000px);
+  padding: clamp(20px, 2.4vw, 46px) 16px clamp(36px, 7vw, 140px);
+  background:
+    url('../../assets/home-desktop1.png') center 5.5svh / 100% auto no-repeat,
+    url('../../assets/chenar-desktop.png') center / 96% 93% no-repeat white;
 }
 
-.button-wrapper{
-    display:flex;
-    justify-content: center;
-    align-items: center;
-    height: 20%;
+.signup-card {
+  --signup-card-color: #2b4ed6;
+  --card-side-padding: clamp(22px, 4.7vw, 90px);
+  box-sizing: border-box;
+  display: grid;
+  justify-items: center;
+  width: min(100%, clamp(440px, 37vw, 703px));
+  padding: clamp(28px, 5svh, 62px) var(--card-side-padding);
+  border-radius: clamp(14px, 1.4vw, 26px);
+  background-color: var(--signup-card-color);
+  color: white;
+  box-shadow: 0 3px 10px rgb(2 27 44 / 40%);
 }
-button{
-    width: 50%;
-    height: 50%;
-    border: none;
-    border-radius: 10px;
-    background-color:#322E33;;
-    color: white;
-    font-family: Montserrat;
-    font-weight: 700;
-    font-style: Bold;
-    font-size: 24px;
-    leading-trim: NONE;
-    line-height: 100%;
-    letter-spacing: 0%;
-    text-align: center;
-    vertical-align: middle;
-    margin-top: 50px;
-    cursor: pointer;
+
+.signup-card h1 {
+  width: calc(100% + 2 * var(--card-side-padding) - 48px);
+  margin: 0 0 clamp(16px, 2.5svh, 32px);
+  font-size: clamp(20px, 1.9vw, 36px);
+  line-height: 1;
+  text-align: center;
+}
+
+.signup-fields {
+  width: 100%;
+}
+
+.signup-show-passwords {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 5px 9px;
+  border-radius: 6px;
+  background-color: rgb(255 255 255 / 10%);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.signup-show-passwords input {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  accent-color: #ffe08a;
+}
+
+.signup-card button {
+  width: min(100%, 344px);
+  min-height: clamp(46px, 7svh, 74px);
+  margin-top: clamp(30px, 6.2svh, 96px);
+  border: 0;
+  border-radius: 15px;
+  background-color: #322e33;
+  color: white;
+  box-shadow: 4px 7px 10px rgb(0 0 0 / 15%);
+  font: inherit;
+  font-size: clamp(22px, 1.9vw, 36px);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.signup-card button:disabled {
+  cursor: wait;
+}
+
+.signup-card .signup-submit {
+  margin-top: clamp(18px, 2.4vw, 46px);
+}
+
+.signup-card button:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 4px;
+}
+
+.signup-message {
+  margin: 16px 0 0;
+  text-align: center;
+}
+
+.account-page {
+  place-items: center;
+  padding-block: 36px;
+}
+
+.account-card button {
+  margin-top: clamp(24px, 4vw, 72px);
+}
+
+.account-links,
+.account-link {
+  margin-top: clamp(16px, 2vw, 38px);
+  color: white;
+  text-align: center;
+  font-size: clamp(14px, 1vw, 20px);
+  font-weight: 600;
+}
+
+.account-links a {
+  color: inherit;
+}
+
+.account-links .account-signup-link {
+  color: #ffe08a;
+}
+
+@media (min-width: 900px) {
+  .signup-page {
+    min-height: 51vw;
+    padding-block: 2.4vw 7.4vw;
+    background-position: center 3.3vw, center;
+  }
+
+  .signup-card {
+    width: 36.6vw;
+    padding-block: 3.4vw 3.5vw;
+    border-radius: 1.4vw;
+  }
+
+  .signup-card h1 {
+    margin-bottom: 1.2vw;
+    font-size: 1.9vw;
+  }
+
+  .signup-card button {
+    width: 18vw;
+    min-height: 3.85vw;
+    margin-top: 5vw;
+    border-radius: 0.8vw;
+    font-size: 1.9vw;
+  }
+
+  .account-page {
+    padding-block: 3vw;
+  }
+
+  .account-card button {
+    margin-top: 4vw;
+  }
 }

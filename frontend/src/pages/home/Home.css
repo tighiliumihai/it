@@ -1,0 +1,68 @@
+.home {
+  background-color: white;
+}
+
+.home-hero {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 16 / 9;
+}
+
+.home-hero::before,
+.home-hero::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+}
+
+.home-hero::before {
+  z-index: -2;
+  inset: 4% 2% 3.5% 2%;
+  background: url('../../assets/chenar-desktop.png') center / 100% 100% no-repeat;
+}
+
+.home-hero::after {
+  z-index: -1;
+  inset: 6.5% 0 0;
+  background: url('../../assets/home-desktop1.png') center top / 100% auto no-repeat;
+}
+
+.home-title {
+  position: absolute;
+  top: 21%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: grid;
+  justify-items: center;
+  gap: 1.2vw;
+  margin: 0;
+  color: #202020;
+  font: 400 clamp(24px, 6.7vw, 128px) / 1 'Finger Paint', cursive;
+}
+
+.home-title img {
+  display: block;
+  width: 13vw;
+  height: auto;
+}
+
+.home-welcome {
+  display: grid;
+  place-items: center;
+  min-height: clamp(68px, 9.5vw, 182px);
+  box-sizing: border-box;
+  margin: 0;
+  padding: 12px max(16px, calc((100% - 24em) / 2));
+  background-color: #2b4ed6;
+  color: white;
+  font-size: clamp(16px, 2.5vw, 48px);
+  font-weight: 600;
+  line-height: 1.15;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.home-footer {
+  aspect-ratio: 16 / 9;
+  background: url('../../assets/home-desktop2.png') right bottom / 90% auto no-repeat;
+}

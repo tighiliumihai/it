@@ -1,19 +1,66 @@
-.input-wrapper{
-    height: 50px;
-    width: 100%;
-    display: flex;
-    justify-content: space-around;
-    border-bottom: 2px solid white;
+.signup-field {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(10px, 1.4vw, 26px);
+  padding-inline: 8px;
+  min-height: clamp(44px, 5.5svh, 84px);
+  border-bottom: 1px solid rgb(255 255 255 / 54%);
 }
 
-input{
-    height: 30%;
-    width: 80%;
-    border-width:0px;
-    border:none;
-    background: none;
+.signup-field img {
+  width: auto;
+  height: auto;
+  max-width: 24px;
+  max-height: 28px;
+  justify-self: center;
 }
 
-img{
-    height: 70%;
+.signup-field input {
+  min-width: 0;
+  padding: 8px 0;
+  border: 0;
+  background: transparent;
+  color: white;
+  font: inherit;
+  font-weight: 600;
+  font-size: clamp(16px, 1vw, 20px);
+}
+
+.signup-field input::placeholder {
+  color: rgb(255 255 255 / 90%);
+}
+
+.signup-field input:-webkit-autofill {
+  box-shadow: inset 0 0 0 1000px var(--signup-card-color, #2b4ed6);
+  -webkit-text-fill-color: white;
+  caret-color: white;
+}
+
+.signup-field:focus-within {
+  border-color: white;
+}
+
+.signup-field input:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+@media (min-width: 900px) {
+  .signup-field {
+    box-sizing: border-box;
+    grid-template-columns: 1.6vw minmax(0, 1fr);
+    gap: 1.4vw;
+    min-height: 4.5vw;
+  }
+
+  .signup-field img {
+    max-width: 1.6vw;
+    max-height: 1.8vw;
+  }
+
+  .signup-field input {
+    font-size: clamp(12px, 0.85vw, 18px);
+  }
 }

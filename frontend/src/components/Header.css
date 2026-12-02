@@ -1,0 +1,88 @@
+.site-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  min-height: clamp(60px, 5vw, 84px);
+  box-sizing: border-box;
+  padding: 8px clamp(24px, 4.2vw, 70px) 8px clamp(20px, 2vw, 34px);
+  background-color: #2b4ed6;
+  border-radius: 0 0 20px 20px;
+  box-shadow: 0 2px 6px rgb(2 27 44 / 40%);
+}
+
+.site-logo {
+  display: block;
+  height: clamp(32px, 3vw, 48px);
+  width: auto;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(24px, 4.5vw, 86px);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.site-nav a,
+.site-nav button {
+  color: white;
+  text-decoration: none;
+  font-size: clamp(14px, 1.25vw, 21px);
+  font-weight: 600;
+  line-height: 1;
+}
+
+.site-nav button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.site-nav a:hover,
+.site-nav button:not(:disabled):hover {
+  text-decoration: underline;
+}
+
+.site-nav button:disabled {
+  cursor: default;
+}
+
+.site-nav-highlight,
+.site-nav a[aria-current="page"] {
+  position: relative;
+  display: inline-block;
+}
+
+.site-nav-highlight::after,
+.site-nav a[aria-current="page"]::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: clamp(54px, 5.7vw, 110px);
+  height: clamp(24px, 2.3vw, 44px);
+  box-sizing: border-box;
+  transform: translate(-50%, -50%);
+  border: 1px solid currentColor;
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.site-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: white;
+  text-decoration: none;
+  font-family: 'Montserrat Alternates', 'Montserrat', sans-serif;
+  font-size: clamp(19px, 1.6vw, 26px);
+  font-weight: 700;
+  line-height: 1;
+}
