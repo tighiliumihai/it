@@ -54,14 +54,12 @@
   cursor: default;
 }
 
-.site-nav-highlight,
-.site-nav a[aria-current="page"] {
+.site-nav-highlight {
   position: relative;
   display: inline-block;
 }
 
-.site-nav-highlight::after,
-.site-nav a[aria-current="page"]::after {
+.site-nav-highlight::after {
   content: '';
   position: absolute;
   top: 50%;
@@ -161,8 +159,7 @@
     min-height: 40px;
   }
 
-  .site-nav-highlight::after,
-  .site-nav a[aria-current="page"]::after {
+  .site-nav-highlight::after {
     display: none;
   }
 

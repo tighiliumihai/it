@@ -23,9 +23,9 @@ app.use((req, res, next) => {
 app.use(express.json())
 
 mongoose.connect(process.env.MONGO_URI).then(() => {
-    console.log("Connected to MongoDB");
+    console.log("Connectat la baza de date frate");
 }).catch((error) => {
-    console.error("MongoDB connection failed:", error.name);
+    console.error("n a mers frate:", error.name);
 })
 
 const userSchema = new mongoose.Schema({
@@ -156,7 +156,8 @@ app.post("/forgot-password", async (req, res) => {
     if (!user?.passwordHash) {
         return res.status(404).json({ message: "No account found for this email." });
     }
-    if (!process.env.RESEND_API_KEY || !process.env.RESET_FROM_EMAIL) {
+    const resendKey = process.env.RESEND_API || process.env.RESEND_API_KEY;
+    if (!resendKey || !process.env.RESET_FROM_EMAIL) {
         return res.status(503).json({ message: "Password reset email is not available yet." });
     }
 
@@ -168,18 +169,18 @@ app.post("/forgot-password", async (req, res) => {
         $or: [{ resetExpires: { $exists: false } }, { resetExpires: { $lte: new Date(Date.now() + resetAge - 60_000) } }],
     }, { resetHash, resetExpires: new Date(Date.now() + resetAge) });
     if (!result.matchedCount) {
-        return res.status(429).json({ message: "Please wait a minute before requesting another link." });
+        return res.json({ message: "Check your inbox for the password reset link." });
     }
 
     try {
         const response = await fetch("https://api.resend.com/emails", {
             method: "POST",
-            headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, "Content-Type": "application/json" },
+            headers: { Authorization: `Bearer ${resendKey}`, "Content-Type": "application/json" },
             body: JSON.stringify({
                 from: process.env.RESET_FROM_EMAIL,
                 to: [user.email],
-                subject: "Reset your Vlog IT password",
-                text: `Reset your password within 30 minutes: ${siteUrl}/reset-password#${token}`,
+                subject: "Reset password",
+                text: `Reset ur Vlog IT password.\n\n${siteUrl}/reset-password#${token}\n\nThis link expires in 30 minutes.`,
             }),
             signal: AbortSignal.timeout(10_000),
         });

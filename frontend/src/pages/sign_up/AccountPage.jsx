@@ -6,9 +6,10 @@ import passwordIcon from '../../assets/password.png'
 import './SignUp.css'
 
 export default function AccountPage({ page }) {
-  const [message, setMessage] = useState('')
+  const resetComplete = page === '/login' && new URLSearchParams(window.location.search).get('reset') === 'success'
+  const [message, setMessage] = useState(resetComplete ? 'Your password has been reset.' : '')
   const [pending, setPending] = useState(false)
-  const [success, setSuccess] = useState(false)
+  const [success, setSuccess] = useState(resetComplete)
   const login = page === '/login'
   const reset = page === '/reset-password'
   const title = login ? 'Bine ai revenit influencer IT!' : reset ? 'Reset password' : 'Forgot password'
@@ -29,9 +30,12 @@ export default function AccountPage({ page }) {
         window.location.assign('/')
         return
       }
+      if (response.ok && reset) {
+        window.location.replace('/login?reset=success')
+        return
+      }
       setSuccess(response.ok)
       setMessage(result.message)
-      if (response.ok && reset) window.history.replaceState(null, '', '/reset-password')
     } catch {
       setMessage('Could not reach the server. Please try again.')
     } finally {

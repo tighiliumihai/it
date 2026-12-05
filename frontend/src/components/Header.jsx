@@ -44,7 +44,7 @@ export default function Header({ page, user, onLogout }) {
             <>
               <li>
                 <a
-                  className={page === '/register' ? undefined : 'site-nav-highlight'}
+                  className="site-nav-highlight"
                   href="/login"
                   aria-current={page === '/login' ? 'page' : undefined}
                 >
