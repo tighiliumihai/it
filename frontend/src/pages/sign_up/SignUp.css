@@ -5,8 +5,7 @@
   min-height: min(52vw, 1000px);
   padding: clamp(20px, 2.4vw, 46px) 16px clamp(36px, 7vw, 140px);
   background:
-    url('../../assets/home-desktop1.png') center 5.5svh / 100% auto no-repeat,
-    url('../../assets/chenar-desktop.png') center / 96% 93% no-repeat white;
+    url('../../assets/home-desktop1.png') center 5.5svh / 100% auto no-repeat white;
 }
 
 .signup-card {
@@ -154,7 +153,6 @@
     min-height: 76vw;
     padding-block: 28px 40px;
     background:
-      url('../../assets/chenar-medium.png') center 1.2vw / 96.4% auto no-repeat,
       url('../../assets/home-medium1.png') center 13vw / 100% auto no-repeat white;
   }
 }
@@ -170,8 +168,7 @@
     min-height: 159vw;
     padding: 26px 18px 34px;
     background:
-      url('../../assets/home-mobile1.png') center 4vw / 100% auto no-repeat,
-      url('../../assets/chenar-mobile.png') center / 94% 95% no-repeat white;
+      url('../../assets/home-mobile1.png') center 4vw / 100% auto no-repeat white;
   }
 
   .signup-card {

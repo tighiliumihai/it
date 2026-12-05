@@ -4,6 +4,7 @@ import cors from "cors"
 import "dotenv/config"
 import { createHash, randomBytes, scrypt, timingSafeEqual } from "node:crypto"
 import { promisify } from "node:util"
+import { pipeline } from "node:stream/promises"
 
 const app = express();
 const PORT = 3000;
@@ -20,7 +21,11 @@ app.use((req, res, next) => {
     }
     next();
 })
-app.use(express.json())
+const parseJson = express.json();
+app.use((req, res, next) => {
+    if (req.method === "POST" && /^\/me\/vlogs\/?$/i.test(req.path)) return next();
+    return parseJson(req, res, next);
+})
 
 mongoose.connect(process.env.MONGO_URI).then(() => {
     console.log("Connectat la baza de date frate");
@@ -33,6 +38,7 @@ const userSchema = new mongoose.Schema({
     phone: String,
     email: String,
     passwordHash: String,
+    avatar: String,
     sessionHash: { type: String, index: true },
     sessionExpires: Date,
     resetHash: { type: String, index: true },
@@ -44,6 +50,20 @@ userSchema.index({ email: 1 }, {
 });
 
 const userModel = mongoose.model('users', userSchema);
+
+const vlogSchema = new mongoose.Schema({
+    authorId: { type: mongoose.Schema.Types.ObjectId, required: true, index: true },
+    title: { type: String, required: true },
+    description: { type: String, required: true },
+    tags: { type: [String], default: [] },
+    videoUrl: String,
+    thumbnailUrl: String,
+    views: { type: Number, default: 0 },
+    videoType: String,
+    videoData: { type: Buffer, select: false },
+    videoFileId: { type: mongoose.Schema.Types.ObjectId, select: false },
+}, { timestamps: true });
+const vlogModel = mongoose.model("Vlog", vlogSchema);
 
 function hashToken(token) {
     return createHash("sha256").update(token).digest("hex");
@@ -129,15 +149,175 @@ app.post("/login", async (req, res) => {
     return res.json({ message: "You are logged in." });
 });
 
-app.get("/me", async (req, res) => {
+async function requireAccount(req, res, next) {
     res.set("Cache-Control", "no-store");
     const token = sessionCookie(req);
     const user = token && await userModel.findOne({
         sessionHash: hashToken(token),
         sessionExpires: { $gt: new Date() },
-    }).select("name phone email");
+    }).select("name phone email avatar");
+    if (!user) return res.status(401).json({ message: "Log in to continue." });
+    req.account = user;
+    next();
+}
+
+app.get("/me", requireAccount, (req, res) => {
+    res.json(req.account);
+});
+
+app.post("/me/profile", requireAccount, async (req, res) => {
+    const name = typeof req.body?.name === "string" ? req.body.name.trim() : "";
+    const phone = typeof req.body?.phone === "string" ? req.body.phone.trim() : "";
+    if (!name || name.length > 100 || !phone || phone.length > 32) {
+        return res.status(400).json({ message: "Enter a valid name and telephone number." });
+    }
+
+    const avatar = req.body?.avatar;
+    if (avatar !== undefined && (typeof avatar !== "string" ||
+        (avatar !== "" && (avatar.length > 80_000 || !/^data:image\/jpeg;base64,\/9j\/[A-Za-z0-9+/]+={0,2}$/.test(avatar))))) {
+        return res.status(400).json({ message: "Choose a valid profile photo." });
+    }
+
+    const changes = { name, phone };
+    if (avatar !== undefined) changes.avatar = avatar;
+    const user = await userModel.findByIdAndUpdate(req.account._id, changes, { new: true })
+        .select("name phone email avatar");
     if (!user) return res.status(401).json({ message: "Log in to continue." });
     return res.json(user);
+});
+
+app.get("/me/vlogs", requireAccount, async (req, res) => {
+    const vlogs = await vlogModel.find({ authorId: req.account._id }).sort({ createdAt: -1 });
+    res.json(vlogs);
+});
+
+function readUrl(value) {
+    if (value === undefined || value === "") return "";
+    if (typeof value !== "string" || value.length > 2048) return null;
+    try {
+        const url = new URL(value.trim());
+        return ["https:", "http:"].includes(url.protocol) && !url.username && !url.password ? url.href : null;
+    } catch {
+        return null;
+    }
+}
+
+const maxVideoBytes = 75 * 1024 * 1024;
+
+function videoBucket() {
+    return new mongoose.mongo.GridFSBucket(mongoose.connection.db, { bucketName: "vlogVideos" });
+}
+
+function readVideo(upload) {
+    if (!upload) return {};
+    const { type, data } = upload;
+    if (typeof data !== "string" || data.length > Math.ceil(maxVideoBytes / 3) * 4 ||
+        !/^[A-Za-z0-9+/]+={0,2}$/.test(data)) return null;
+
+    const videoData = Buffer.from(data, "base64");
+    const mp4 = type === "video/mp4" && videoData.toString("ascii", 4, 8) === "ftyp";
+    const webm = type === "video/webm" && videoData.subarray(0, 4).toString("hex") === "1a45dfa3";
+    if ((!mp4 && !webm) || videoData.length > maxVideoBytes) return null;
+    return { videoType: type, videoData };
+}
+
+function readVlogDetails(body) {
+    const title = typeof body.title === "string" ? body.title.trim() : "";
+    const description = typeof body.description === "string" ? body.description.trim() : "";
+    const tags = typeof body.tags === "string" && body.tags.length <= 300
+        ? [...new Set(body.tags.split(",").map((tag) => tag.trim().toLowerCase()).filter(Boolean))]
+        : [];
+    if (!title || title.length > 100 || !description || description.length > 2000 ||
+        (body.tags !== undefined && (typeof body.tags !== "string" || body.tags.length > 300)) ||
+        tags.length > 10 || tags.some((tag) => tag.length > 30)) return null;
+    return { title, description, tags };
+}
+
+app.post("/me/vlogs", requireAccount, express.json({ limit: "101mb" }), async (req, res) => {
+    const body = req.body ?? {};
+    const details = readVlogDetails(body);
+    const videoUrl = readUrl(body.videoUrl);
+    const thumbnailUrl = readUrl(body.thumbnailUrl);
+    const upload = readVideo(body.video);
+    if (!upload) return res.status(400).json({ message: "Choose an MP4 or WebM video up to 75 MB." });
+    if (!details || videoUrl === null || thumbnailUrl === null) {
+        return res.status(400).json({ message: "Check the title, description, tags, and links." });
+    }
+    const { videoData, videoType } = upload;
+    let bucket;
+    let videoFileId;
+    try {
+        if (videoData) {
+            bucket = videoBucket();
+            const stream = bucket.openUploadStream(videoType === "video/mp4" ? "vlog.mp4" : "vlog.webm");
+            videoFileId = stream.id;
+            await pipeline([videoData], stream);
+        }
+        const vlog = await vlogModel.create({
+            authorId: req.account._id, ...details, videoUrl, thumbnailUrl, videoType, videoFileId,
+        });
+        const result = vlog.toObject();
+        delete result.videoFileId;
+        return res.status(201).json(result);
+    } catch (error) {
+        if (videoFileId) await bucket.delete(videoFileId).catch(() => {});
+        throw error;
+    }
+});
+
+function ownedVlog(req) {
+    return { _id: req.params.id, authorId: req.account._id };
+}
+
+app.post("/me/vlogs/:id/edit", requireAccount, async (req, res) => {
+    if (!mongoose.isValidObjectId(req.params.id)) return res.sendStatus(404);
+    const details = readVlogDetails(req.body ?? {});
+    if (!details) return res.status(400).json({ message: "Check the title, description, and tags." });
+    const vlog = await vlogModel.findOneAndUpdate(ownedVlog(req), details, { returnDocument: "after" });
+    if (!vlog) return res.sendStatus(404);
+    return res.json(vlog);
+});
+
+app.post("/me/vlogs/:id/delete", requireAccount, async (req, res) => {
+    if (!mongoose.isValidObjectId(req.params.id)) return res.sendStatus(404);
+    const vlog = await vlogModel.findOneAndDelete(ownedVlog(req)).select("+videoFileId");
+    if (!vlog) return res.sendStatus(404);
+    if (vlog.videoFileId) {
+        await videoBucket().delete(vlog.videoFileId).catch((error) => console.error("Could not remove vlog file:", error.message));
+    }
+    return res.sendStatus(204);
+});
+
+app.post("/me/vlogs/:id/view", requireAccount, async (req, res) => {
+    if (!mongoose.isValidObjectId(req.params.id)) return res.sendStatus(404);
+    const vlog = await vlogModel.findOneAndUpdate(ownedVlog(req), { $inc: { views: 1 } },
+        { returnDocument: "after", timestamps: false }).select("views");
+    if (!vlog) return res.sendStatus(404);
+    return res.json({ views: vlog.views });
+});
+
+app.get("/me/vlogs/:id/video", requireAccount, async (req, res) => {
+    if (!mongoose.isValidObjectId(req.params.id)) return res.sendStatus(404);
+    const vlog = await vlogModel.findOne({ _id: req.params.id, authorId: req.account._id })
+        .select("videoType +videoData +videoFileId");
+    if (!vlog?.videoFileId && !vlog?.videoData) return res.sendStatus(404);
+    const bucket = vlog.videoFileId ? videoBucket() : null;
+    const file = bucket ? await bucket.find({ _id: vlog.videoFileId }).next() : null;
+    if (bucket && !file) return res.sendStatus(404);
+    const size = file?.length ?? vlog.videoData.length;
+    const ranges = req.range(size);
+    res.set({ "Accept-Ranges": "bytes", "Content-Type": vlog.videoType });
+    if (ranges === -1) return res.set("Content-Range", `bytes */${size}`).sendStatus(416);
+    const range = Array.isArray(ranges) && ranges.type === "bytes" && ranges.length === 1 ? ranges[0] : null;
+    const { start, end } = range ?? { start: 0, end: size - 1 };
+    if (range) {
+        res.set("Content-Range", `bytes ${start}-${end}/${size}`);
+        res.status(206);
+    }
+    if (!bucket) return res.send(vlog.videoData.subarray(start, end + 1));
+    res.set("Content-Length", String(end - start + 1));
+    if (req.method === "HEAD") return res.end();
+    await pipeline(bucket.openDownloadStream(vlog.videoFileId, { start, end: end + 1 }), res);
 });
 
 app.post("/logout", async (req, res) => {
@@ -215,6 +395,7 @@ app.post("/reset-password", async (req, res) => {
 
 app.use((error, req, res, next) => {
     if (res.headersSent) return next(error);
+    if (error.status === 413) return res.status(413).json({ message: "This upload is too large." });
     const status = error.status === 400 ? 400 : 500;
     return res.status(status).json({ message: status === 400 ? "Invalid request." : "Something went wrong. Please try again." });
 });

@@ -37,7 +37,7 @@ export default function Header({ page, user, onLogout }) {
           <li className="site-search-desktop"><a href="/vlogs">Search</a></li>
           {user ? (
             <>
-              <li><button className="site-nav-highlight" type="button" disabled>Profile</button></li>
+              <li><a className="site-nav-highlight" href="/profile" aria-current={page === '/profile' ? 'page' : undefined}>Profile</a></li>
               <li><button type="button" onClick={onLogout}>Logout</button></li>
             </>
           ) : user === null && (

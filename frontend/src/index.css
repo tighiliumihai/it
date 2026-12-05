@@ -6,3 +6,8 @@ body {
   margin: 0;
   font-family: 'Montserrat', sans-serif;
 }
+
+html {
+  scrollbar-width: thin;
+  scrollbar-color: #8992a8 #f3f5fa;
+}

@@ -9,6 +9,7 @@ export default function AccountPage({ page }) {
   const resetComplete = page === '/login' && new URLSearchParams(window.location.search).get('reset') === 'success'
   const [message, setMessage] = useState(resetComplete ? 'Your password has been reset.' : '')
   const [pending, setPending] = useState(false)
+  const [passwordsVisible, setPasswordsVisible] = useState(false)
   const [success, setSuccess] = useState(resetComplete)
   const login = page === '/login'
   const reset = page === '/reset-password'
@@ -53,10 +54,20 @@ export default function AccountPage({ page }) {
           {!reset && <FormInput name="email" label="E-mail" type="email" image={mailIcon} autoComplete="email" maxLength={254} />}
           {(login || reset) && (
             <FormInput name="password" label={reset ? 'New password' : 'Password'} type="password" image={passwordIcon}
-              autoComplete={reset ? 'new-password' : 'current-password'} minLength={reset ? 8 : undefined} maxLength={128} />
+              autoComplete={reset ? 'new-password' : 'current-password'} minLength={reset ? 8 : undefined} maxLength={128}
+              passwordVisible={reset && passwordsVisible} />
           )}
-          {reset && <FormInput name="confirmPassword" label="Confirm Password" type="password" image={passwordIcon}
-            autoComplete="new-password" minLength={8} maxLength={128} />}
+          {reset && (
+            <>
+              <FormInput name="confirmPassword" label="Confirm Password" type="password" image={passwordIcon}
+                autoComplete="new-password" minLength={8} maxLength={128} passwordVisible={passwordsVisible} />
+              <label className="signup-show-passwords">
+                <input type="checkbox" checked={passwordsVisible}
+                  onChange={(event) => setPasswordsVisible(event.currentTarget.checked)} />
+                Show passwords
+              </label>
+            </>
+          )}
         </div>
         <button type="submit" disabled={pending || (reset && success)}>{pending ? 'Please wait…' : button}</button>
         {message && <p className="signup-message" role={success ? 'status' : 'alert'}>{message}</p>}

@@ -1,0 +1,627 @@
+.signup-page.profile-page {
+  padding: clamp(32px, 6vw, 116px) 16px 48px;
+}
+
+.profile-panel {
+  width: min(100%, 75vw, 1434px);
+  min-height: min(45vw, 867px);
+  border-radius: clamp(14px, 1.3vw, 25px);
+  background: #2b4ed6;
+  color: white;
+  box-shadow: 0 3px 12px rgb(2 27 44 / 40%);
+  overflow: clip;
+}
+
+.profile-account {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2.7vw, 52px);
+  padding: clamp(14px, 1.8vw, 34px);
+  border-bottom: 1px solid rgb(255 255 255 / 35%);
+}
+
+.profile-avatar {
+  display: grid;
+  place-items: center;
+  width: clamp(58px, 8.6vw, 166px);
+  aspect-ratio: 1;
+  flex: none;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #d7d7d7;
+}
+
+.profile-avatar-icon {
+  width: 30%;
+  height: auto;
+}
+
+.profile-avatar-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile-avatar-button {
+  position: relative;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+}
+
+.profile-avatar-overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgb(0 0 0 / 48%);
+  color: white;
+  font-size: clamp(24px, 3vw, 48px);
+  opacity: 0;
+}
+
+.profile-avatar-button:hover .profile-avatar-overlay,
+.profile-avatar-button:focus-visible .profile-avatar-overlay {
+  opacity: 1;
+}
+
+.profile-identity {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.profile-identity h1 {
+  margin: 0 0 10px;
+  font-size: clamp(23px, 2.5vw, 48px);
+  font-weight: 600;
+}
+
+.profile-info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+}
+
+.profile-details {
+  margin: 0;
+  font-size: clamp(13px, 1.15vw, 22px);
+}
+
+.profile-details dt,
+.profile-details dd {
+  display: inline;
+  margin: 0;
+}
+
+.profile-details dt::after {
+  content: ': ';
+}
+
+.profile-button {
+  padding: 8px 18px;
+  border: 0;
+  border-radius: 8px;
+  background: #48474a;
+  color: white;
+  font: inherit;
+  font-weight: 600;
+  box-shadow: 0 2px 6px rgb(2 27 44 / 35%);
+  cursor: pointer;
+}
+
+.profile-button:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+
+.profile-toolbar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 10px;
+  padding: clamp(14px, 1.6vw, 30px);
+}
+
+.profile-toolbar > .profile-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  max-width: 100%;
+  min-height: clamp(34px, 2.77vw, 53px);
+  padding: 4px 8px;
+  font-size: clamp(12px, 1.45vw, 28px);
+}
+
+.profile-toolbar button:first-child {
+  justify-self: start;
+  width: clamp(92px, 13.33vw, 256px);
+}
+
+.profile-toolbar button:last-child {
+  justify-self: end;
+  width: clamp(72px, 8.54vw, 164px);
+  gap: 5px;
+}
+
+.profile-filter-icon {
+  width: 1em;
+  height: auto;
+}
+
+.profile-toolbar h2 {
+  margin: 0;
+  font-size: clamp(18px, 1.7vw, 32px);
+  text-align: center;
+}
+
+.profile-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(24px, 4vw, 76px);
+  padding: clamp(24px, 4vw, 76px) 5%;
+}
+
+.profile-vlog {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.profile-vlog-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 10px 0 4px;
+}
+
+.profile-vlog-title h3 {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.profile-vlog-meta {
+  font-size: 0.8em;
+}
+
+.profile-vlog-meta img {
+  width: 1em;
+  vertical-align: middle;
+}
+
+.profile-vlog-title button {
+  background: transparent;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  font-size: 1.5em;
+  cursor: pointer;
+}
+
+.vlog-dialog-layout.vlog-edit-layout {
+  row-gap: 16px;
+}
+
+.vlog-edit-layout .vlog-upload-zone {
+  position: relative;
+  box-sizing: border-box;
+  min-height: clamp(180px, 30vw, 430px);
+  overflow: hidden;
+}
+
+.vlog-edit-layout .vlog-upload-zone video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: contain;
+}
+
+.vlog-edit-actions {
+  grid-column: 1 / -1;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+}
+
+.vlog-edit-actions .profile-button {
+  width: min(100%, clamp(160px, 20vw, 392px));
+}
+
+.vlog-edit-actions .vlog-delete {
+  background: #322e33;
+}
+
+.profile-thumbnail {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  background: #d7d7d7;
+  box-shadow: 0 0 8px rgb(0 0 0 / 65%);
+}
+
+.profile-thumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile-thumbnail .profile-play {
+  width: clamp(20px, 2vw, 36px);
+  height: auto;
+}
+
+.profile-video {
+  width: 100%;
+}
+
+.profile-filters,
+.profile-empty,
+.profile-status {
+  box-sizing: border-box;
+  padding: 20px 5%;
+}
+
+.profile-status a {
+  color: white;
+}
+
+.profile-empty {
+  text-align: center;
+}
+
+.profile-tag-options,
+.profile-vlog-tags,
+.profile-dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin-top: 12px;
+}
+
+.profile-vlog-tags {
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+}
+
+.profile-vlog-tags li {
+  padding: 3px 8px;
+  border-radius: 12px;
+  background: rgb(0 0 0 / 24%);
+}
+
+.profile-dialog {
+  box-sizing: border-box;
+  width: min(92vw, 580px);
+  max-height: 90svh;
+  padding: 24px;
+  border: 0;
+  border-radius: 15px;
+  background: #2b4ed6;
+  color: white;
+}
+
+.profile-dialog::backdrop {
+  background: rgb(2 27 44 / 60%);
+}
+
+.profile-dialog-close {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  background: transparent;
+  color: white;
+  font: inherit;
+  font-size: 30px;
+  cursor: pointer;
+}
+
+.profile-photo-control {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.profile-photo-control .profile-avatar {
+  width: 90px;
+}
+
+.profile-photo-link {
+  border: 0;
+  background: transparent;
+  color: white;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.avatar-crop {
+  width: min(100%, 320px);
+  margin: 0 auto 20px;
+  font-size: 13px;
+}
+
+.avatar-crop p {
+  text-align: center;
+}
+
+.avatar-crop canvas:not([hidden]) {
+  display: block;
+  width: 100%;
+  margin-bottom: 12px;
+  border-radius: 8px;
+  background: #d7d7d7;
+  cursor: grab;
+  touch-action: none;
+}
+
+.avatar-crop canvas:active {
+  cursor: grabbing;
+}
+
+.vlog-dialog {
+  width: min(94vw, clamp(650px, 62vw, 1184px));
+  padding: clamp(14px, 1.8vw, 34px) clamp(18px, 2vw, 38px) clamp(14px, 1.8vw, 34px) clamp(12px, 1vw, 20px);
+  border: 1px solid rgb(255 255 255 / 55%);
+  box-shadow: 0 3px 12px rgb(2 27 44 / 40%);
+}
+
+.vlog-dialog-layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 4vw, 82px);
+  min-height: clamp(310px, 29.7vw, 569px);
+}
+
+.vlog-upload-zone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 210px;
+  padding: 16px;
+  border-radius: 16px;
+  background: #405ff0;
+  box-shadow: 0 2px 8px rgb(2 27 44 / 50%);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.vlog-upload-zone video {
+  width: 100%;
+  max-height: 42svh;
+}
+
+.vlog-upload-zone .vlog-upload-label {
+  position: relative;
+  margin: 0;
+  padding: 6px 12px;
+  border: 1px solid rgb(255 255 255 / 70%);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.vlog-upload-label span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: clamp(14px, 1.25vw, 24px);
+}
+
+.vlog-upload-label img {
+  width: 1em;
+  height: 1em;
+  object-fit: contain;
+}
+
+.vlog-upload-label input {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  opacity: 0;
+}
+
+.vlog-upload-label input:enabled,
+.vlog-upload-label input:enabled::file-selector-button {
+  cursor: pointer;
+}
+
+.vlog-upload-label:has(input:disabled) {
+  cursor: default;
+}
+
+.vlog-upload-label:focus-within {
+  outline: 2px solid #ffe08a;
+  outline-offset: 3px;
+}
+
+.vlog-dialog-fields {
+  align-self: start;
+  padding: clamp(20px, 1.6vw, 32px) 0 8px;
+}
+
+.vlog-dialog-fields .vlog-field {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: clamp(12px, 2vw, 38px);
+  border-bottom: 1px solid rgb(255 255 255 / 50%);
+  padding: 0 12px clamp(8px, 0.7vw, 14px);
+  font-size: clamp(14px, 1.5vw, 29px);
+  font-weight: 500;
+}
+
+.profile-dialog .vlog-field :is(input, textarea) {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 0;
+  font: inherit;
+}
+
+.profile-dialog .vlog-field textarea {
+  line-height: 1.2;
+  overflow-y: auto;
+  resize: none;
+  scrollbar-width: thin;
+  scrollbar-color: #aab5e8 transparent;
+}
+
+.profile-dialog .vlog-field input::placeholder {
+  color: rgb(255 255 255 / 75%);
+}
+
+.profile-dialog .vlog-field :is(input, textarea):focus-visible {
+  outline: none;
+}
+
+.profile-dialog .vlog-field:focus-within {
+  border-bottom-color: #ffe08a;
+}
+
+.vlog-field .profile-button {
+  flex: none;
+  padding: 4px 8px;
+  font-size: 0.75em;
+}
+
+.vlog-draft-tags button {
+  background: transparent;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.vlog-submit {
+  display: block;
+  width: min(100%, clamp(200px, 20.4vw, 392px));
+  margin: clamp(32px, 4.5vw, 86px) auto 0;
+  min-height: clamp(42px, 4vw, 74px);
+  border-radius: clamp(8px, 0.8vw, 15px);
+  background: #322e33;
+  font-size: clamp(17px, 1.6vw, 31px);
+}
+
+.profile-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.profile-dialog h2 {
+  margin-top: 0;
+}
+
+.profile-dialog label,
+.profile-filters > label {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.profile-dialog input,
+.profile-dialog textarea,
+.profile-filters input[type="search"] {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 9px;
+  border: 1px solid rgb(255 255 255 / 55%);
+  border-radius: 6px;
+  background: #2341b5;
+  color: white;
+  font: inherit;
+}
+
+.profile-dialog input::placeholder {
+  color: #e0e5ff;
+}
+
+.profile-dialog .profile-remove-photo {
+  display: flex;
+  align-items: center;
+}
+
+.profile-remove-photo input {
+  width: auto;
+}
+
+.profile-dialog-actions {
+  justify-content: flex-end;
+}
+
+.profile-panel :focus-visible,
+.profile-dialog :focus-visible {
+  outline: 2px solid #ffe08a;
+  outline-offset: 3px;
+}
+
+@media (max-width: 1180px) {
+  .signup-page.profile-page { padding-top: 6.5vw; }
+  .profile-panel { width: min(100%, 81vw); }
+  .profile-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(24px, 6vw, 84px);
+    padding: 5.5vw 8%;
+  }
+  .profile-account { padding: clamp(16px, 4vw, 52px); }
+  .profile-toolbar {
+    grid-template-columns: 1fr 1fr;
+    padding: 12px 8% 0;
+  }
+  .profile-toolbar h2 {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+}
+
+@media (max-width: 640px) {
+  .signup-page.profile-page { padding: 13vw 8px 26px; }
+  .profile-panel { width: min(100%, 79vw); }
+  .profile-account {
+    align-items: start;
+    gap: 10px;
+    padding: 16px 10px 24px;
+  }
+  .profile-avatar { width: clamp(45px, 12vw, 66px); }
+  .profile-identity h1 { font-size: clamp(15px, 4.5vw, 23px); }
+  .profile-details { font-size: 11px; }
+  .profile-button {
+    padding: 6px 9px;
+    font-size: 12px;
+  }
+  .profile-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    padding: 24px 18%;
+  }
+  .profile-toolbar { padding-inline: 5%; }
+  .vlog-dialog-layout {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding-top: 30px;
+  }
+  .vlog-upload-zone { min-height: 140px; }
+  .vlog-edit-layout .vlog-upload-zone {
+    min-height: 0;
+    aspect-ratio: 4 / 3;
+  }
+  .vlog-dialog-fields { padding-top: 0; }
+  .vlog-submit { margin-top: 24px; }
+}

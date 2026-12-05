@@ -3,6 +3,7 @@ import { apiRequest } from './api.js'
 import SignUpPage from './pages/sign_up/SignUp.jsx'
 import AccountPage from './pages/sign_up/AccountPage.jsx'
 import Home from './pages/home/Home.jsx'
+import Profile from './pages/profile/Profile.jsx'
 import Header from './components/Header.jsx'
 import Footer from './components/Footer.jsx'
 import './App.css'
@@ -41,13 +42,14 @@ function App() {
   const accountPage = ['/login', '/forgot-password', '/reset-password'].includes(page)
   if (page === '/register') content = <SignUpPage />
   if (accountPage) content = <AccountPage page={page} />
+  if (page === '/profile') content = <Profile user={user} onProfileChange={setUser} />
 
   return (
     <>
       <Header page={page} user={user} onLogout={logout} />
       {logoutError && <p role="alert" className="signup-message">{logoutError}</p>}
       {content}
-      <Footer className={accountPage || page === '/register' ? '' : 'home-footer'} />
+      <Footer className={accountPage || ['/register', '/profile'].includes(page) ? '' : 'home-footer'} />
     </>
   )
 }
