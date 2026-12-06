@@ -1,0 +1,275 @@
+.vlog-feed.signup-page {
+  display: block;
+  place-items: normal;
+  width: 100%;
+  padding-top: clamp(24px, 5vw, 96px);
+  padding-right: clamp(12px, 2.81vw, 54px);
+  padding-bottom: 48px;
+  padding-left: clamp(12px, 4.17vw, 80px);
+}
+
+.vlog-feed-search {
+  position: relative;
+  width: min(100%, clamp(300px, 39.25vw, 754px));
+  margin: 0 auto clamp(28px, 5vw, 96px);
+  color: #3f3f3f;
+}
+
+.vlog-feed-search input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: clamp(40px, 3.44vw, 66px);
+  padding: 6px clamp(36px, 4vw, 72px) 6px 18px;
+  border: 1px solid #3f3f3f;
+  border-radius: 999px;
+  background: #d7d7d7;
+  color: inherit;
+  font: inherit;
+  font-size: clamp(15px, 1.4vw, 26px);
+}
+
+.vlog-feed-search > span {
+  position: absolute;
+  top: 50%;
+  right: 18px;
+  width: 0.75em;
+  aspect-ratio: 1;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  transform: translateY(-60%);
+  pointer-events: none;
+}
+
+.vlog-feed-search > span::after {
+  content: '';
+  position: absolute;
+  right: -5px;
+  bottom: -3px;
+  width: 7px;
+  height: 2px;
+  background: currentColor;
+  transform: rotate(45deg);
+}
+
+.vlog-feed-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.886fr) minmax(0, 1fr);
+  grid-template-areas: "feed ranking";
+  align-items: start;
+  gap: clamp(14px, 2.24vw, 43px);
+  width: 100%;
+  max-width: 1786px;
+  margin: auto;
+}
+
+.vlog-feed-list,
+.vlog-feed-leaderboard {
+  box-sizing: border-box;
+  padding: clamp(16px, 3.125vw, 60px);
+  border-radius: clamp(16px, 2vw, 38px);
+  background: #2b4ed6;
+  color: white;
+}
+
+.vlog-feed-list {
+  grid-area: feed;
+}
+
+.vlog-feed-list h1,
+.vlog-feed-leaderboard h2 {
+  margin: 0;
+  text-align: center;
+}
+
+.vlog-feed-list h1 {
+  font-size: clamp(24px, 2.5vw, 48px);
+}
+
+.vlog-feed-leaderboard {
+  grid-area: ranking;
+  padding: clamp(14px, 2.08vw, 40px);
+  background: #08446e;
+}
+
+.vlog-feed-leaderboard h2 {
+  margin-bottom: 12px;
+  font-size: clamp(18px, 1.7vw, 32px);
+}
+
+.vlog-feed-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin: 14px 0;
+}
+
+.vlog-feed-grid,
+.vlog-feed-ranking {
+  display: grid;
+  gap: clamp(16px, 2.3vw, 44px);
+}
+
+.vlog-feed-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(16px, 2.03vw, 39px);
+}
+
+.vlog-feed .profile-vlog-title h3 {
+  font-size: var(--feed-title-size);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.vlog-feed .profile-vlog-title {
+  --feed-title-size: clamp(16px, 1.67vw, 32px);
+  align-items: flex-start;
+  margin-top: clamp(10px, 1.3vw, 25px);
+}
+
+.vlog-feed .vlog-card-actions {
+  min-height: calc(var(--feed-title-size) * 1.2);
+}
+
+.vlog-feed .vlog-card-actions .profile-vlog-meta {
+  font-size: clamp(15px, 1.25vw, 24px);
+}
+
+.vlog-feed .vlog-card-tags li {
+  min-width: clamp(42px, 4vw, 80px);
+  background: #48474a;
+  text-align: center;
+}
+
+.vlog-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+@media (min-width: 1181px) {
+  .vlog-feed-list,
+  .vlog-feed-leaderboard {
+    min-height: min(51.40625vw, 987px);
+  }
+
+  .vlog-feed-list {
+    padding-top: min(4.58vw, 88px);
+  }
+
+  .vlog-feed-toolbar {
+    margin: min(1.82vw, 35px) 0 min(1.3vw, 25px);
+  }
+}
+
+@media (min-width: 1920px) {
+  .vlog-feed-layout {
+    grid-template-columns: minmax(0, 1139px) minmax(0, 604px);
+    gap: 43px;
+  }
+}
+
+.vlog-feed-arrow {
+  display: none;
+}
+
+@media (max-width: 1180px) {
+  .vlog-feed.signup-page {
+    padding: clamp(24px, 5.2vw, 62px) 5% 40px;
+  }
+
+  .vlog-feed-search {
+    width: min(100%, 64vw);
+    margin-bottom: clamp(24px, 5.2vw, 62px);
+  }
+
+  .vlog-feed-layout {
+    grid-template-columns: minmax(0, 1.07fr) minmax(0, 1fr);
+    gap: clamp(16px, 6vw, 70px);
+  }
+
+  .vlog-feed-list,
+  .vlog-feed-leaderboard {
+    padding: clamp(14px, 2.7vw, 32px);
+  }
+
+  .vlog-feed-list h1,
+  .vlog-feed-leaderboard h2 {
+    font-size: clamp(17px, 2.7vw, 32px);
+  }
+
+  .vlog-feed-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .vlog-feed.signup-page {
+    padding: clamp(12px, 8vw, 36px) 2% 28px;
+  }
+
+  .vlog-feed-search {
+    width: 82%;
+    margin-bottom: 18px;
+  }
+
+  .vlog-feed-search input {
+    min-height: 36px;
+  }
+
+  .vlog-feed-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "ranking" "feed";
+    gap: 16px;
+  }
+
+  .vlog-feed-list,
+  .vlog-feed-leaderboard {
+    padding: 14px 8px 18px;
+    border-radius: 24px;
+  }
+
+  .vlog-feed-toolbar {
+    margin: 8px 20px;
+  }
+
+  .vlog-feed-collection {
+    position: relative;
+    margin-inline: 33px;
+  }
+
+  .vlog-feed-other {
+    display: none;
+  }
+
+  .vlog-feed-arrow {
+    position: absolute;
+    top: clamp(35px, 20vw, 98px);
+    transform: translateY(-50%);
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: white;
+    font: inherit;
+    font-size: 30px;
+    cursor: pointer;
+  }
+
+  .vlog-feed-arrow-prev {
+    right: 100%;
+  }
+
+  .vlog-feed-arrow-next {
+    left: 100%;
+  }
+
+  .vlog-feed .profile-vlog-title {
+    margin-top: 8px;
+  }
+
+  .vlog-feed .vlog-card-tags li {
+    min-width: 0;
+  }
+}

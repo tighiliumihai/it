@@ -23,13 +23,17 @@
   overflow-wrap: anywhere;
 }
 
-.vlog-page-close {
+.vlog-page-panel .vlog-page-close {
   position: absolute;
-  top: 4px;
-  right: clamp(9px, 1.5vw, 30px);
+  top: clamp(0px, 0.6vw, 12px);
+  right: clamp(4px, 0.8vw, 16px);
+  display: grid;
+  place-items: center;
+  width: clamp(44px, 3vw, 58px);
+  height: clamp(44px, 3vw, 58px);
   line-height: 1;
   font-size: clamp(26px, 2.4vw, 46px);
-  color: inherit;
+  color: #000;
   text-decoration: none;
 }
 
@@ -110,6 +114,8 @@
   gap: 6px;
   background: transparent;
   font-size: clamp(18px, 2.2vw, 42px);
+  font-weight: 600;
+  line-height: 1;
 }
 
 .vlog-page-like[aria-pressed='true'] {

@@ -88,7 +88,7 @@ export default function SignUpPage() {
         return
       }
 
-      window.location.assign('/profile')
+      window.location.assign('/profile?registered=1')
     } catch {
       setStatus('error')
       setMessage('Could not reach the server. Please try again.')

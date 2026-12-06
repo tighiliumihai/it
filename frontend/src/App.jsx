@@ -4,6 +4,7 @@ import SignUpPage from './pages/sign_up/SignUp.jsx'
 import AccountPage from './pages/sign_up/AccountPage.jsx'
 import Home from './pages/home/Home.jsx'
 import Profile from './pages/profile/Profile.jsx'
+import VlogFeed from './pages/vlog/VlogFeed.jsx'
 import VlogPage from './pages/vlog/VlogPage.jsx'
 import Header from './components/Header.jsx'
 import Footer from './components/Footer.jsx'
@@ -68,6 +69,10 @@ function App() {
   if (page === '/profile')
     content = <Profile user={user} onProfileChange={setUser} />
 
+  if (page === '/vlogs')
+  {
+    content = <VlogFeed />
+  }
   if (vlogRoute)
   {
     content = <VlogPage id={vlogRoute[1]} user={user} />
@@ -84,7 +89,7 @@ function App() {
       {content}
       <Footer
         className={
-          accountPage || vlogRoute || ['/register', '/profile'].includes(page)
+          accountPage || vlogRoute || ['/register', '/profile', '/vlogs'].includes(page)
             ? ''
             : 'home-footer'
         }

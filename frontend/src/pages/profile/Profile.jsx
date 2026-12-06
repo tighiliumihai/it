@@ -18,11 +18,56 @@ function encodeVideo(file) {
   })
 }
 
+function makeThumbnail(player) {
+  if (!player?.videoWidth || player.readyState < 2)
+  {
+    return undefined
+  }
+
+  const cardRatio = 16 / 9
+  const cropWidth = Math.min(player.videoWidth, player.videoHeight * cardRatio)
+  const cropHeight = cropWidth / cardRatio
+  const cropLeft = (player.videoWidth - cropWidth) / 2
+  const cropTop = (player.videoHeight - cropHeight) / 2
+
+  const canvas = document.createElement('canvas')
+  canvas.width = Math.max(1, Math.min(960, Math.round(cropWidth)))
+  canvas.height = Math.max(1, Math.round(canvas.width / cardRatio))
+  const context = canvas.getContext('2d')
+  context.drawImage(
+    player,
+    cropLeft, cropTop, cropWidth, cropHeight,
+    0, 0, canvas.width, canvas.height,
+  )
+  const thumbnail = canvas.toDataURL('image/jpeg', 0.85)
+  if (thumbnail.length <= 200_000)
+  {
+    return thumbnail
+  }
+
+  const smallerThumbnail = canvas.toDataURL('image/jpeg', 0.65)
+  return smallerThumbnail.length <= 200_000 ? smallerThumbnail : undefined
+}
+
 export default function Profile({ user, onProfileChange }) {
+  const [registrationComplete] = useState(() =>
+    new URLSearchParams(window.location.search).get('registered') === '1',
+  )
+
+  useEffect(() => {
+    if (registrationComplete)
+    {
+      const url = new URL(window.location.href)
+      url.searchParams.delete('registered')
+      window.history.replaceState(window.history.state, '', url)
+    }
+  }, [registrationComplete])
+
+  const [notice, setNotice] = useState(registrationComplete ? 'Your account has been created.' : '')
+
   const [vlogs, setVlogs] = useState(null)
   const [loadError, setLoadError] = useState('')
   const [filtersOpen, setFiltersOpen] = useState(false)
-  const [selectedTags, setSelectedTags] = useState([])
   const [tagSearch, setTagSearch] = useState('')
   const [modal, setModal] = useState('')
   const [message, setMessage] = useState('')
@@ -31,6 +76,7 @@ export default function Profile({ user, onProfileChange }) {
   const [photoReady, setPhotoReady] = useState(false)
   const [video, setVideo] = useState(null)
   const [videoPreview, setVideoPreview] = useState('')
+  const firstFrame = useRef(undefined)
   const [draftTags, setDraftTags] = useState([])
   const [newTag, setNewTag] = useState('')
   const [vlogToEdit, setVlogToEdit] = useState(null)
@@ -70,15 +116,12 @@ export default function Profile({ user, onProfileChange }) {
     }
   }, [userId])
 
-  const allTags = (vlogs || []).flatMap((vlog) => vlog.tags)
-  const tags = [...new Set(allTags)].sort()
   const tagQuery = tagSearch.trim().toLowerCase()
-  const matchingTags = tags.filter((tag) => tag.includes(tagQuery))
 
   const visibleVlogs = (vlogs || []).filter(
     (vlog) =>
-      !selectedTags.length ||
-      vlog.tags.some((tag) => selectedTags.includes(tag)),
+      !tagQuery ||
+      vlog.tags.some((tag) => tag.includes(tagQuery)),
   )
   const editing = modal === 'profile'
 
@@ -151,6 +194,7 @@ export default function Profile({ user, onProfileChange }) {
     }
     setMessage('')
     setVideo(file)
+    firstFrame.current = undefined
     setVideoPreview(URL.createObjectURL(file))
   }
 
@@ -214,6 +258,7 @@ export default function Profile({ user, onProfileChange }) {
       }
       else if (video)
       {
+        values.thumbnailUrl = firstFrame.current
         values.video = await encodeVideo(video)
       }
       let path = '/me/vlogs'
@@ -241,12 +286,11 @@ export default function Profile({ user, onProfileChange }) {
         setVlogs((current) =>
           current.map((vlog) => (vlog._id === result._id ? result : vlog)),
         )
-        setSelectedTags([])
       }
       else
       {
         setVlogs((current) => [result, ...(current || [])])
-        setSelectedTags([])
+        setNotice("Your vlog has been posted.")
       }
       dialog.current.close()
     } catch {
@@ -275,7 +319,6 @@ export default function Profile({ user, onProfileChange }) {
       setVlogs((current) =>
         current.filter((vlog) => vlog._id !== vlogToEdit._id),
       )
-      setSelectedTags([])
       dialog.current.close()
     } catch {
       setMessage('Could not delete the vlog. Please try again.')
@@ -302,6 +345,12 @@ export default function Profile({ user, onProfileChange }) {
 
   return (
     <main className="signup-page profile-page">
+      {notice && (
+        <div className="profile-notice">
+          <span role="status">{notice}</span>
+          <button type="button" aria-label="Dismiss confirmation" onClick={() => setNotice('')}>×</button>
+        </div>
+      )}
       <section className="profile-panel">
         <header className="profile-account">
           <button
@@ -359,55 +408,33 @@ export default function Profile({ user, onProfileChange }) {
               Create Post
             </button>
             <h2 id="my-vlogs">My Vlogs</h2>
-            <button
-              className="profile-button"
-              type="button"
-              aria-expanded={filtersOpen}
-              aria-controls="profile-filters"
-              onClick={() => setFiltersOpen(!filtersOpen)}
-            >
-              <img className="profile-filter-icon" src={filterIcon} alt="" />{' '}
-              Filters
-            </button>
-          </div>
-          <div
-            id="profile-filters"
-            className="profile-filters"
-            hidden={!filtersOpen}
-          >
-            <label>
-              Search tags
-              <input
-                type="search"
-                value={tagSearch}
-                onChange={(event) => setTagSearch(event.target.value)}
-              />
-            </label>
-            <div className="profile-tag-options">
-              {matchingTags.map((tag) => (
-                <label key={tag}>
-                  <input
-                    type="checkbox"
-                    checked={selectedTags.includes(tag)}
-                    onChange={(event) =>
-                      setSelectedTags(
-                        event.target.checked
-                          ? [...selectedTags, tag]
-                          : selectedTags.filter((item) => item !== tag),
-                      )
-                    }
-                  />
-                  {tag}
-                </label>
-              ))}
-              {!matchingTags.length && <span>No tags found.</span>}
-              {selectedTags.length > 0 && (
-                <button
-                  className="profile-button"
-                  type="button"
-                  onClick={() => setSelectedTags([])}
+            <div className="profile-filter-slot">
+              {filtersOpen ? (
+                <div
+                  id="profile-filters"
+                  className="profile-filters"
                 >
-                  Clear filters
+                  <button type="button" className="profile-filter-close" aria-label="Close filters"
+                    onClick={() => setFiltersOpen(false)}>×</button>
+                  <label>
+                    Filter by tags
+                    <input
+                      type="search"
+                      placeholder="Search…"
+                      value={tagSearch}
+                      onChange={(event) => setTagSearch(event.target.value)}
+                    />
+                  </label>
+                </div>
+              ) : (
+                <button
+                  className="profile-button profile-filter-toggle"
+                  type="button"
+                  aria-expanded={filtersOpen}
+                  onClick={() => setFiltersOpen(true)}
+                >
+                  <img className="profile-filter-icon" src={filterIcon} alt="" />{' '}
+                  Filters
                 </button>
               )}
             </div>
@@ -597,6 +624,10 @@ export default function Profile({ user, onProfileChange }) {
                   )}
                   {video && videoPreview && (
                     <video
+                      onLoadedData={(event) => {
+                        firstFrame.current = makeThumbnail(event.currentTarget)
+                      }}
+                      preload="auto"
                       src={videoPreview}
                       controls
                       aria-label="Video preview"

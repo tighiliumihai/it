@@ -281,10 +281,63 @@ app.post('/me/profile', requireAccount, async (req, res) => {
   return res.json(user)
 })
 
+const vlogCardFields = {
+  title: 1,
+  tags: 1,
+  videoType: 1,
+  thumbnailUrl: 1,
+  views: 1,
+  createdAt: 1,
+  likes: { $size: { $ifNull: ['$likedBy', []] } },
+}
+
 app.get('/me/vlogs', requireAccount, async (req, res) => {
-  const vlogs = await vlogModel
-    .find({ authorId: req.account._id })
-    .sort({ createdAt: -1 })
+  const vlogs = await vlogModel.aggregate([
+    { $match: { authorId: req.account._id } },
+    { $sort: { createdAt: -1 } },
+    { $project: { ...vlogCardFields, description: 1, videoUrl: 1 } },
+  ])
+  res.json(vlogs)
+})
+
+function searchText(value) {
+  return typeof value === 'string' ? value.trim().slice(0, 100) : ''
+}
+
+function matchText(value) {
+  return new RegExp(value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i')
+}
+
+app.get('/vlogs', async (req, res) => {
+  const title = searchText(req.query.q)
+  const tagText = searchText(req.query.tags)
+  const tags = tagText.split(',').map((tag) => tag.trim()).filter(Boolean)
+  const match = {}
+
+  if (title)
+  {
+    match.title = matchText(title)
+  }
+
+  if (tags.length)
+  {
+    match.tags = { $in: tags.map(matchText) }
+  }
+
+  const vlogs = await vlogModel.aggregate([
+    { $match: match },
+    { $sort: { createdAt: -1, _id: -1 } },
+    { $project: vlogCardFields },
+  ])
+  res.json(vlogs)
+})
+
+app.get('/vlogs/top', async (req, res) => {
+  const vlogs = await vlogModel.aggregate([
+    { $project: vlogCardFields },
+    { $sort: { likes: -1, createdAt: -1, _id: -1 } },
+    { $limit: 3 },
+  ])
   res.json(vlogs)
 })
 
@@ -307,6 +360,28 @@ function readUrl(value) {
   } catch {
     return null
   }
+}
+
+function readThumbnail(value) {
+  const prefix = 'data:image/jpeg;base64,'
+  if (typeof value !== 'string' || !value.startsWith(prefix))
+  {
+    return readUrl(value)
+  }
+
+  const data = value.slice(prefix.length)
+  if (data.length > 200_000 || !/^[A-Za-z0-9+/]+={0,2}$/.test(data))
+  {
+    return null
+  }
+
+  const bytes = Buffer.from(data, 'base64')
+  if (bytes.subarray(0, 3).toString('hex') !== 'ffd8ff')
+  {
+    return null
+  }
+
+  return value
 }
 
 const maxVideoBytes = 75 * 1024 * 1024
@@ -386,7 +461,7 @@ app.post(
     const body = req.body ?? {}
     const details = readVlogDetails(body)
     const videoUrl = readUrl(body.videoUrl)
-    const thumbnailUrl = readUrl(body.thumbnailUrl)
+    const thumbnailUrl = readThumbnail(body.thumbnailUrl)
     const upload = readVideo(body.video)
     if (!upload)
       return res
@@ -421,6 +496,9 @@ app.post(
       })
       const result = vlog.toObject()
       delete result.videoFileId
+      delete result.likedBy
+      delete result.comments
+      result.likes = 0
       return res.status(201).json(result)
     } catch (error) {
       if (videoFileId)
@@ -448,12 +526,13 @@ app.post('/me/vlogs/:id/edit', requireAccount, async (req, res) => {
       .json({ message: 'Check the title, description, and tags.' })
   const vlog = await vlogModel.findOneAndUpdate(ownedVlog(req), details, {
     returnDocument: 'after',
-  })
+  }).select('+likedBy')
   if (!vlog)
   {
     return res.sendStatus(404)
   }
-  return res.json(vlog)
+  const { likedBy, ...updatedVlog } = vlog.toObject()
+  return res.json({ ...updatedVlog, likes: likedBy.length })
 })
 
 app.post('/me/vlogs/:id/delete', requireAccount, async (req, res) => {
