@@ -1,6 +1,12 @@
 import './input.css'
 
-export default function FormInput({ label, image, type = 'text', passwordVisible = false, ...inputProps }) {
+export default function FormInput({
+  label,
+  image,
+  type = 'text',
+  passwordVisible = false,
+  ...inputProps
+}) {
   return (
     <label className="signup-field">
       <img src={image} alt="" />
@@ -12,8 +18,11 @@ export default function FormInput({ label, image, type = 'text', passwordVisible
         required
         onInvalid={(event) => {
           const input = event.currentTarget
-          if (type === 'password' && input.validity.tooShort) {
-            input.setCustomValidity(`Password must be at least ${input.minLength} characters.`)
+          if (type === 'password' && input.validity.tooShort)
+          {
+            input.setCustomValidity(
+              `Password must be at least ${input.minLength} characters.`,
+            )
           }
         }}
         onInput={(event) => event.currentTarget.setCustomValidity('')}

@@ -625,3 +625,28 @@
   .vlog-dialog-fields { padding-top: 0; }
   .vlog-submit { margin-top: 24px; }
 }
+
+.profile-card-preview {
+  position: relative;
+}
+
+.profile-card-preview video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.profile-card-preview .profile-play {
+  position: relative;
+}
+
+.profile-card-preview:is(:hover, :focus-visible) {
+  box-shadow: 0 0 0 2px white, 0 3px 12px rgb(0 0 0 / 55%);
+}
+
+.profile-card-preview:is(:hover, :focus-visible) .profile-play {
+  filter: drop-shadow(0 0 5px white);
+}

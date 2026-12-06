@@ -11,11 +11,14 @@ export default function Home({ isLoggedIn }) {
         </h1>
       </section>
       <p className="home-welcome" lang="ro">
-        {isLoggedIn ? 'Ai intrat în cont! Hatz cu vlog' : <span>
-          Bine ai venit la platforma de vloguri a
-          <br className="home-welcome-break" />{' '}
-          departamentului de IT!
-        </span>}
+        {isLoggedIn ? (
+          'Ai intrat în cont! Hatz cu vlog'
+        ) : (
+          <span>
+            Bine ai venit la platforma de vloguri a
+            <br className="home-welcome-break" /> departamentului de IT!
+          </span>
+        )}
       </p>
     </main>
   )

@@ -1,0 +1,241 @@
+.profile-vlog-title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.profile-vlog-title a:hover {
+  text-decoration: underline;
+}
+
+.vlog-page.signup-page {
+  padding: 18px 12px 40px;
+}
+
+.vlog-page-panel {
+  box-sizing: border-box;
+  position: relative;
+  width: min(94vw, 1622px);
+  padding: clamp(24px, 2.4vw, 46px) clamp(16px, 4.8vw, 94px);
+  border-radius: clamp(20px, 3.4vw, 66px);
+  background: #2b4ed6;
+  color: white;
+  box-shadow: 0 6px 26px rgb(0 0 0 / 48%);
+  overflow-wrap: anywhere;
+}
+
+.vlog-page-close {
+  position: absolute;
+  top: 4px;
+  right: clamp(9px, 1.5vw, 30px);
+  line-height: 1;
+  font-size: clamp(26px, 2.4vw, 46px);
+  color: inherit;
+  text-decoration: none;
+}
+
+.vlog-page-player {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1436 / 600;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #161a27;
+}
+
+.vlog-page-player video {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  object-fit: contain;
+}
+
+.vlog-page-play {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  display: grid;
+  place-items: center;
+  width: clamp(44px, 7vw, 100px);
+  aspect-ratio: 1;
+  padding: 8px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.vlog-page-play img {
+  width: 65%;
+}
+
+.vlog-page-panel a {
+  color: inherit;
+}
+
+.vlog-page-heading,
+.vlog-page-meta,
+.vlog-page-meta ul,
+.vlog-page-comments form {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.vlog-page-heading {
+  justify-content: space-between;
+  margin-top: 12px;
+}
+
+.vlog-page-heading h1 {
+  margin: 0;
+  font-size: clamp(20px, 2.5vw, 48px);
+  font-weight: 600;
+}
+
+.vlog-page-like,
+.vlog-page-comments button {
+  border: 0;
+  border-radius: 8px;
+  padding: 5px 10px;
+  background: #322e33;
+  color: white;
+  font: inherit;
+  cursor: pointer;
+}
+
+.vlog-page-like {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  font-size: clamp(18px, 2.2vw, 42px);
+}
+
+.vlog-page-like[aria-pressed='true'] {
+  background: #1b3399;
+}
+
+.vlog-page-like img {
+  width: 1.2em;
+}
+
+.vlog-page-meta,
+.vlog-page-meta ul {
+  flex-wrap: wrap;
+  font-size: 0.9rem;
+}
+
+.vlog-page-meta ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.vlog-page-meta li {
+  border-radius: 999px;
+  background: #48474a;
+  padding: 3px 12px;
+}
+
+.vlog-page-description {
+  white-space: pre-wrap;
+  max-width: 65ch;
+}
+
+.vlog-page-comments {
+  max-width: 65ch;
+}
+
+.vlog-page-comments h2 {
+  font-size: 1rem;
+}
+
+.vlog-page-comments input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  border-bottom: 1px solid rgb(255 255 255 / 65%);
+  padding: 6px 0;
+  background: transparent;
+  color: white;
+  font: inherit;
+}
+
+.vlog-page-comments input::placeholder {
+  color: #e0e5ff;
+}
+
+@media (max-width: 1180px) {
+  .vlog-page.signup-page {
+    padding-top: clamp(24px, 6vw, 70px);
+  }
+
+  .vlog-page-panel {
+    width: min(96vw, 1138px);
+    padding: clamp(24px, 5.7vw, 68px) clamp(18px, 3vw, 36px) 28px;
+    border-radius: clamp(22px, 5vw, 64px);
+  }
+
+  .vlog-page-heading h1 {
+    font-size: clamp(20px, 4vw, 48px);
+  }
+}
+
+@media (max-width: 640px) {
+  .vlog-page.signup-page {
+    gap: 12px;
+    padding: 14px 0 28px;
+  }
+
+  .vlog-page-panel {
+    width: 92vw;
+    padding: 30px clamp(14px, 8vw, 36px) 24px;
+  }
+
+  .vlog-page-player {
+    aspect-ratio: 16 / 9;
+    border-radius: 12px;
+  }
+
+  .vlog-page-heading {
+    gap: 6px;
+  }
+
+  .vlog-page-heading h1 {
+    font-size: clamp(16px, 4vw, 23px);
+  }
+
+  .vlog-page-meta,
+  .vlog-page-meta ul,
+  .vlog-page-comments form {
+    gap: 6px;
+  }
+
+  .vlog-page-meta,
+  .vlog-page-meta ul {
+    font-size: 0.75rem;
+  }
+
+  .vlog-page-description,
+  .vlog-page-comments {
+    font-size: 0.875rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .vlog-like-pop {
+    animation: vlog-like-pop 320ms ease-out;
+  }
+}
+
+@keyframes vlog-like-pop {
+  0%, 100% { transform: scale(1); }
+  45% { transform: scale(1.3) rotate(-8deg); }
+  75% { transform: scale(0.94); }
+}
+
+.vlog-page-like:enabled:is(:hover, :focus-visible) {
+  background: #1b3399;
+  box-shadow: 0 0 0 2px rgb(255 255 255 / 55%);
+}

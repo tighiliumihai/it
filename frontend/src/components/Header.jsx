@@ -7,7 +7,8 @@ export default function Header({ page, user, onLogout }) {
   const menuButton = useRef(null)
 
   function closeMenuOnEscape(event) {
-    if (event.key === 'Escape' && menuOpen) {
+    if (event.key === 'Escape' && menuOpen)
+    {
       setMenuOpen(false)
       menuButton.current?.focus()
     }
@@ -32,29 +33,59 @@ export default function Header({ page, user, onLogout }) {
         <span aria-hidden="true" />
       </button>
 
-      <nav className="site-navigation" id="main-navigation" aria-label="Main navigation" data-open={menuOpen}>
+      <nav
+        className="site-navigation"
+        id="main-navigation"
+        aria-label="Main navigation"
+        data-open={menuOpen}
+      >
         <ul className="site-nav">
-          <li className="site-search-desktop"><a href="/vlogs">Search</a></li>
+          <li className="site-search-desktop">
+            <a href="/vlogs">Search</a>
+          </li>
           {user ? (
-            <>
-              <li><a className="site-nav-highlight" href="/profile" aria-current={page === '/profile' ? 'page' : undefined}>Profile</a></li>
-              <li><button type="button" onClick={onLogout}>Logout</button></li>
-            </>
-          ) : user === null && (
             <>
               <li>
                 <a
                   className="site-nav-highlight"
-                  href="/login"
-                  aria-current={page === '/login' ? 'page' : undefined}
+                  href="/profile"
+                  aria-current={page === '/profile' ? 'page' : undefined}
                 >
-                  Login
+                  Profile
                 </a>
               </li>
-              <li><a href="/register" aria-current={page === '/register' ? 'page' : undefined}>Register</a></li>
+              <li>
+                <button type="button" onClick={onLogout}>
+                  Logout
+                </button>
+              </li>
             </>
+          ) : (
+            user === null && (
+              <>
+                <li>
+                  <a
+                    className="site-nav-highlight"
+                    href="/login"
+                    aria-current={page === '/login' ? 'page' : undefined}
+                  >
+                    Login
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/register"
+                    aria-current={page === '/register' ? 'page' : undefined}
+                  >
+                    Register
+                  </a>
+                </li>
+              </>
+            )
           )}
-          <li className="site-search-mobile"><a href="/vlogs">Search</a></li>
+          <li className="site-search-mobile">
+            <a href="/vlogs">Search</a>
+          </li>
         </ul>
       </nav>
     </header>
