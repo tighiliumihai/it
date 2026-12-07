@@ -5,7 +5,7 @@
 - Git
 - Baza de date MongoDB
 
-(Optional)\
+(Optional)
 - Resend (pentru cererea de resetare parola)
 
 ### II.Cum rulezi aplicatia:
@@ -132,9 +132,22 @@ npm run dev
    - Pentru operatiunile de `delete` sau `edit` ale unui vlog, backendul cauta vlogul dupa `ID` si verifica ownershipul.
   
 3. Search Page si filtre
-   - Pagina **Search** incarca vlogurile prin `GET /vlogs`
+   - Pagina **Search** incarca vlogurile prin `GET /vlogs`.
    - Cautarea si filtrarea sunt trimise ca parametrii catre backend si serverul afiseaza vlogurile care se potrivesc.
-   - filtrele sunt separate prin virgula ex: `sala,cros`
+   - filtrele sunt separate prin virgula ex: `sala, cros` si este pe baza de `OR` de arata vlogurile care se potrivesc cu cel putin un filtru.
+  
+4. Like-uri si clasament
+   - In MongoDB este o lista cu ID-ul conturilor care au dat like la o postare.
+   - Cand utilizatorul apasa pe testoasa, frontendul trimite la server starea dorita (like/unlike) iar backendul foloseste `$addToSet` pentru a adauga fara duplicate id-ul la like si `$pull` pentru a scoate id-       ul cand se da unlike.
+   - Dupa confirmarea likeului se aplica animatia de like.
+   - Pentru **Most Liked**, backendul calculeaza nr de voturi din fiecare lista si sorteaza descrescator vlogurile si returneaza top 3 vloguri.
+  
+5. Resetare parola
+   - La completarea formularului de **Forgot Password**, backendul genereaza un token temporar si trimite un link pe email prin **Resend**,
+   - Dupa introducerea unei noi parole, tokenul este invalidat iar utilizatorul e trimis pe pagina de `Login`.
+  
+6. CSS
+   - In functie de dimensiune am creat variante diferite pentru Desktop, Medium si Mobile.
 
 
 
