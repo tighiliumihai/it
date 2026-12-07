@@ -101,7 +101,7 @@ npm run dev
 
    Pe pagina de login exista butonul de Forgot Password la care iti va cere mailul prin care vei primi un link de resetare al parolei:
 
-   <table align="center">
+<table align="center">
   <tr>
     <th>Password Reset</th>
     <th>Email</th>
