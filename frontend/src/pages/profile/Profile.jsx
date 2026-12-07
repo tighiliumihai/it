@@ -116,13 +116,22 @@ export default function Profile({ user, onProfileChange }) {
     }
   }, [userId])
 
-  const tagQuery = tagSearch.trim().toLowerCase()
+  const tagQueries = tagSearch
+    .toLowerCase()
+    .split(',')
+    .map((tag) => tag.trim())
+    .filter(Boolean)
 
-  const visibleVlogs = (vlogs || []).filter(
-    (vlog) =>
-      !tagQuery ||
-      vlog.tags.some((tag) => tag.includes(tagQuery)),
-  )
+  const visibleVlogs = (vlogs || []).filter((vlog) => {
+    if (tagQueries.length === 0)
+    {
+      return true
+    }
+
+    return vlog.tags.some((tag) =>
+      tagQueries.some((query) => tag.toLowerCase().includes(query)),
+    )
+  })
   const editing = modal === 'profile'
 
   useEffect(() => {
