@@ -1,12 +1,12 @@
 ### I.Ce ai nevoie pentru a rula aplicatia:
--VSCode
--Node.js
--npm
--Git
--Baza de date MongoDB
+- VSCode
+- Node.js
+- npm
+- Git
+- Baza de date MongoDB
 
-(Optional)
--Resend(pentru cererea de resetare parola)
+(Optional)\
+- Resend (pentru cererea de resetare parola)
 
 ### II.Cum rulezi aplicatia:
 1. In VSCode Deschizi un folder(locul in care vrei sa clonezi siteul) si deschizi terminalul si introduci:
@@ -100,6 +100,21 @@ npm run dev
 
 
 ### IV. Functionalitati
+
+1. **Principale:**
+
+   - **Homepage si navigare responsive**
+   - **Footer pentru retele de sociale**
+   - **Register cu cookies, Login si Logout**
+   - **Profil**
+   - **Publicare Vloguri**
+   - **Pagina pentru fiecare vlog cu like/unlike**
+   - **Search Page cu vloguri si Most Liked**
+
+2. **Bonusuri:**
+
+   - **Forgot Password**
+   - **Editare si stergere vloguri**
 
 
 
