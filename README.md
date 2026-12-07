@@ -47,7 +47,7 @@ npm install
 npm run dev
 ```
      
-6. Deschide in browser `http://localhost:5173`.
+5. Deschide in browser `http://localhost:5173`.
 
 ### III. Utilizarea Aplicatiei
 1. Primul pas ar fi sa iti faci un cont:
@@ -115,6 +115,26 @@ npm run dev
 
    - **Forgot Password**
    - **Editare si stergere vloguri**
+  
+### V. Implementare
+
+1. Inregistrare, Autentificare si Profil
+   - La Register dupa ce sunt introduse datele in campurile respective(nume, telefon, mail, parola), backendul verifica datele acestea si salveaza in MongoDB un hash al parolei calculat cu scrypt.
+   - Utilizatorul este automat autentificat dupa inregistrare iar serverul trimite un cookie de sesiune ca sa il tina logat pt urmatorele 7 zile sau pana la logout.
+   - Frontendul apeleaza `GET /me` sa vada daca sesiunea mai e valida in functie de asta afiseaza `Login` si `Register` sau `Profile` si `Logout`.
+   - Prin `GET /me/vlogs` se cer vlogurile postate de utilizator pentru pagina de profil.
+  
+2. Publicare si stocare vloguri
+   - La publicarea unui vlog se trimit datele catre `POST /me/vlogs`.
+   - Thumbnailul unui vlog este salvat ca un JPEG fiind primul frame de la videoul vlogului.
+   - Pentru fisierul video am folosit GridFS care imparte fisierele in parti deoarece MongoDB accepta maxim 16 MiB pe document. Am setat limita la un video la 75 MiB si acesta mai departe este impartit pana la 5      parti de 15 MiB. Partile din video au un id comun ``files_id`` ca sa se stie ca sunt din acelasi video.
+   - Cand utilizatorul trece la o alta parte din video, serverul poate trimite doar portiunea de fisier ceruta de browser
+   - Pentru operatiunile de `delete` sau `edit` ale unui vlog, backendul cauta vlogul dupa `ID` si verifica ownershipul.
+  
+3. Search Page si filtre
+   - Pagina **Search** incarca vlogurile prin `GET /vlogs`
+   - Cautarea si filtrarea sunt trimise ca parametrii catre backend si serverul afiseaza vlogurile care se potrivesc.
+   - filtrele sunt separate prin virgula ex: `sala,cros`
 
 
 
