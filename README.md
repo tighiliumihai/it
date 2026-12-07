@@ -1,7 +1,6 @@
 ### I.Ce ai nevoie pentru a rula aplicatia:
 - VSCode
 - Node.js
-- npm
 - Git
 - Baza de date MongoDB
 
