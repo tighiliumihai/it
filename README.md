@@ -1,0 +1,111 @@
+### I.Ce ai nevoie pentru a rula aplicatia:
+-VSCode
+-Node.js
+-npm
+-Git
+-Baza de date MongoDB
+
+(Optional)
+-Resend(pentru cererea de resetare parola)
+
+### II.Cum rulezi aplicatia:
+1. In VSCode Deschizi un folder(locul in care vrei sa clonezi siteul) si deschizi terminalul si introduci:
+```powershell
+git clone https://github.com/tighiliumihai/it.git
+```
+2. Deschizi noul folder creat "it" in VSCode si in terminal introduci:
+   
+```powershell
+cd backend
+Copy-Item .env.example .env
+```
+
+  Deschide fisierul `backend/.env` si completeaza campul liber `MONGO_URI` cu adresa proprie de baza de date MongoDB cu urmatorul format:
+
+```powershell
+MONGO_URI="mongodb+srv://<utilizator>:<parola>@<cluster>.mongodb.net/itvlogs"
+```
+
+  De asemenea nu uita ca in Mongo Atlas sa adaugi si ip adressul tau pt ca altfel nu se conecteaza aplicatia la baza de date.
+
+  (Optional)
+  completeaza si campul `RESEND_API` cu propriul Resend API pentru a testa resetarea parolei prin email
+
+3. In acelasi terminal din backend instaleaza dependentele si ruleaza:
+
+ ```powershell
+ npm install
+ node server.js
+ ```
+  Backendul ruleaza pe portul `3000`.
+
+4. In VSCode deschide un al doilea terminal din folderul `it` si rulezi urmatorele comenzi:
+
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+     
+6. Deschide in browser `http://localhost:5173`.
+
+### III. Utilizarea Aplicatiei
+1. Primul pas ar fi sa iti faci un cont:
+
+   Apasa pe **Register** si creaza-ti un cont. 
+
+   Dupa inregistrare vei fi automat logat in contul tau(pentru urmatoarele 7 zile sau pana la logout) si redirectionat pe pagina de profil.
+  
+   <img width="1917" height="910" alt="Screenshot 2026-12-07 191324" src="https://github.com/user-attachments/assets/f0655c61-7140-4d6d-96e1-7e57d640736e" />
+
+2. Pentru a iti edita profilul(sa schimbi poza de profil/numele/numarul de telefon) apasa pe **Edit Profile**.
+   
+   <img width="1917" height="906" alt="Screenshot 2026-12-07 192013" src="https://github.com/user-attachments/assets/73de2e54-c05d-4a37-9ed1-b9bcaf66c854" />
+
+3. Pentru a crea o postare apasa pe **Create Post** si dupa ce ai adaugat un video si ai completat spatiile libere pentru titlu, descriere si taguri apesi **Post Vlog**.
+   
+
+<table align="center">
+  <tr>
+    <th align="center">Create Post</th>
+    <th></th>
+    <th align="center">Post Vlog</th>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="https://github.com/user-attachments/assets/9fac7f3a-2083-40bc-a09b-67975c9ab7a6" width="420" alt="Butonul Create Post">
+    </td>
+    <td align="center" valign="middle"><strong>→</strong></td>
+    <td align="center">
+      <img src="https://github.com/user-attachments/assets/ad222690-a238-47d9-8fe4-4e1c0d96066d" width="420" alt="Formularul Post Vlog">
+    </td>
+  </tr>
+</table>
+
+4. Pentru a vedea vlogurile altora apasa pe **Search**
+   Pe pagina de Search poti cauta dupa nume sau sa filtrezi in functie de taguri vlogurile care iti apar.
+   Sunt Afisate si top 3 cele mai populare vloguri in functie de numarul de like-uri.
+
+   Pentru a vedea un vlog apasa pe el pentru a intra pe pagina acestuia.
+
+   <img width="1917" height="902" alt="Screenshot 2026-12-07 194408" src="https://github.com/user-attachments/assets/15770621-635a-404b-95af-33e735b43b60" />
+
+5. Odata intrat pe pagina unui vlog, te poti uita la el sa dai like sau sa lasi un comentariu
+   
+   <img width="1917" height="903" alt="Screenshot 2026-12-07 194734" src="https://github.com/user-attachments/assets/dcd3fc55-32f1-4fec-95b6-a03d9ed2ec6e" />
+   
+   **Like / Unlike**
+   
+   ![Animația de like și unlike](frontend/src/assets/like-unlike.gif)
+
+
+### IV. Functionalitati
+
+
+
+
+
+
+
+
+
