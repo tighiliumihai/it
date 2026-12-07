@@ -97,6 +97,28 @@ npm run dev
    
    ![Animația de like și unlike](frontend/src/assets/like-unlike.gif)
 
+   **RESET PASSWORD**
+
+   Pe pagina de login exista butonul de Forgot Password la care iti va cere mailul prin care vei primi un link de resetare al parolei:
+
+   <table align="center">
+  <tr>
+    <th>Password Reset</th>
+    <th>Email</th>
+    <th>New Password</th>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="https://github.com/user-attachments/assets/9947eb3a-0bc5-427d-8cd9-46b56e70bfa5" width="380" alt="Formularul de resetare a parolei">
+    </td>
+    <td align="center">
+      <img src="https://github.com/user-attachments/assets/37eeed8a-4c23-4758-a7a4-52f381349c5c" width="380" alt="E-mailul cu linkul de resetare">
+    </td>
+    <td align="center">
+      <img src="https://github.com/user-attachments/assets/71fa49bc-0bd9-45aa-9375-daa001fc3cf5" width="380" alt="Formularul pentru parola nouă">
+    </td>
+  </tr>
+</table>
 
 ### IV. Functionalitati
 
@@ -144,7 +166,7 @@ npm run dev
 5. Resetare parola
    - La completarea formularului de **Forgot Password**, backendul genereaza un token temporar si trimite un link pe email prin **Resend**,
    - Dupa introducerea unei noi parole, tokenul este invalidat iar utilizatorul e trimis pe pagina de `Login`.
-  
+
 6. CSS
    - In functie de dimensiune am creat variante diferite pentru Desktop, Medium si Mobile.
 
